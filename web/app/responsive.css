@@ -1,0 +1,6 @@
+/* Keep the mobile header on two rows when the notebook action is visible. */
+@media(max-width:760px){
+  .global-nav .brand{font-size:20px;gap:7px;letter-spacing:1px}
+  .global-nav .brand small{display:none}
+  .global-nav .brand img{width:32px;height:32px}
+}

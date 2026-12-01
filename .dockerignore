@@ -1,0 +1,9 @@
+.git
+.env*
+runtime-config/
+materials/
+**/node_modules
+**/.next
+**/__pycache__
+**/*.pyc
+**/*.tsbuildinfo

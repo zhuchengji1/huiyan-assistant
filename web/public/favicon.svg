@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>知数</title>
+  <defs><linearGradient id="blue" x1="8" y1="4" x2="56" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#4c79ee"/><stop offset="1" stop-color="#2449b7"/></linearGradient></defs>
+  <rect width="64" height="64" rx="18" fill="url(#blue)"/>
+  <path d="M14 18c7-1 12 0 18 4 6-4 11-5 18-4v29c-7-1-12 0-18 4-6-4-11-5-18-4V18Z" stroke="white" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 22v29M20 27h6M20 33h6M20 39h6" stroke="white" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+  <path d="m38 40 4-7 4-6" stroke="#9cf1df" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="38" cy="40" r="2.6" fill="#9cf1df"/><circle cx="42" cy="33" r="2.6" fill="#9cf1df"/><circle cx="46" cy="27" r="2.6" fill="#9cf1df"/>
+</svg>

@@ -1,0 +1,8 @@
+.student-entry{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#e9efff,#f6f8ff 65%)}
+.student-entry-card{width:min(440px,100%);padding:44px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 80px #284b9f10}
+.student-entry-card>img{display:block;width:64px;height:64px;margin-bottom:26px}
+.student-entry-card>h1{font-size:30px;margin:14px 0 8px}
+.student-entry-card>p{color:var(--muted);margin-bottom:28px}
+.student-entry-card input{width:100%}.student-entry-card label{font-size:13px}
+.student-entry-card .primary{margin-top:8px}
+@media(max-width:600px){.student-entry-card{padding:30px}.account-dropdown summary{max-width:130px;overflow:hidden;text-overflow:ellipsis}.global-nav{gap:8px}}

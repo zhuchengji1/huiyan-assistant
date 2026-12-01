@@ -1,0 +1,51 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    restart: unless-stopped
+    environment:
+      HUIYAN_DATA_DIR: /data
+      HUIYAN_WEB_PORT: ${HUIYAN_WEB_PORT:-8790}
+      HUIYAN_STUDENT_IDS: ${HUIYAN_STUDENT_IDS:?Set HUIYAN_STUDENT_IDS in .env}
+      HUIYAN_ALLOWED_ORIGINS: ${HUIYAN_ALLOWED_ORIGINS:-}
+      HUIYAN_MODEL_API_KEY: ${HUIYAN_MODEL_API_KEY:-}
+      HUIYAN_MODEL_BASE_URL: ${HUIYAN_MODEL_BASE_URL:-https://api.deepseek.com/v1}
+      HUIYAN_MODEL: ${HUIYAN_MODEL:-deepseek-v4-flash}
+      HUIYAN_VISION_MODEL: ${HUIYAN_VISION_MODEL:-}
+      HUIYAN_EMBED_URL: ${HUIYAN_EMBED_URL:-http://embedding:11434/api/embed}
+    volumes:
+      - huiyan-data:/data
+      - ./materials:/materials:ro
+      - ./runtime-config:/config:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8791/api/health',timeout=4).read()"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HUIYAN_WEB_PORT:-8790}:8790"
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8790/huiyan/api/bootstrap').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  embedding:
+    image: ollama/ollama:latest
+    profiles: [embedding]
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+volumes:
+  huiyan-data:
+  ollama-data:
